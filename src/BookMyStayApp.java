@@ -14,6 +14,7 @@ public class BookMyStayApp {
         uc7_AddOnServices();
         uc8_BookingHistory();
         uc9_ErrorHandling();
+        c10_CancellationRollback();
 
 
     }
@@ -204,6 +205,22 @@ public class BookMyStayApp {
 
             System.out.println("Error : " + e.getMessage());
         }
+
+        System.out.println();
+    }
+    static Stack<String> cancellationStack = new Stack<>();
+
+    public static void uc10_CancellationRollback() {
+
+        System.out.println("UC10 : Cancellation");
+
+        cancellationStack.push("Single-1");
+
+        String releasedRoom = cancellationStack.pop();
+
+        inventory.put("Single", inventory.get("Single")+1);
+
+        System.out.println("Room Cancelled : " + releasedRoom);
 
         System.out.println();
     }
